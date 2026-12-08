@@ -114,4 +114,4 @@ Made by **vortexESKK**. This project was **vibecoded** (built with AI assistance
 
 ## License
 
-MIT
+GNU General Public License v3.0 (GPL-3.0-only)
