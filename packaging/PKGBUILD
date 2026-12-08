@@ -1,13 +1,13 @@
 # Maintainer: vortexESKK
 pkgname=bdk-steam-hour-farm
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
-pkgdesc="Farm de horas na Steam para varios jogos ao mesmo tempo (GUI tkinter)"
+pkgdesc="Steam hour farming for many games at once (tkinter GUI, 9 languages)"
 arch=('any')
 url="https://github.com/vortexESKK/bdk-steam-hour-farm"
 license=('MIT')
 depends=('python' 'tk')
-optdepends=('steam: necessario para o farm funcionar')
+optdepends=('steam: required for the farm to work')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
 sha256sums=('SKIP')
 

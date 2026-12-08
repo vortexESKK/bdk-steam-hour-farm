@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Instala o BDK Steam Hour Farm para o seu usuario (sem sudo).
-# Para instalar no sistema todo:  PREFIX=/usr/local sudo -E ./install.sh
+# Installs BDK Steam Hour Farm for your user (no sudo needed).
+# To install system-wide:  PREFIX=/usr/local sudo -E ./install.sh
 set -e
 APP=bdk-steam-hour-farm
 SRC="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
@@ -24,5 +24,5 @@ sed -i "s|^Exec=.*|Exec=$PREFIX/bin/$APP|" "$PREFIX/share/applications/$APP.desk
 command -v update-desktop-database >/dev/null && update-desktop-database "$PREFIX/share/applications" 2>/dev/null || true
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -t "$PREFIX/share/icons/hicolor" 2>/dev/null || true
 
-echo "Instalado em $PREFIX. Procure 'BDK Steam Hour Farm' no menu de aplicativos."
-case ":$PATH:" in *":$PREFIX/bin:"*) ;; *) echo "Obs: $PREFIX/bin nao esta no seu PATH (o menu funciona mesmo assim).";; esac
+echo "Installed to $PREFIX. Look for 'BDK Steam Hour Farm' in your application menu."
+case ":$PATH:" in *":$PREFIX/bin:"*) ;; *) echo "Note: $PREFIX/bin is not in your PATH (the menu entry works anyway).";; esac

@@ -9,16 +9,21 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  linux:
+    name: Linux packages (.deb, .tar.gz, AppImage)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Dependencias
+      - name: Install dependencies
         run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
-      - name: Conferir versao da tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Check version consistency
         run: |
-          [ "v$(cat VERSION)" = "${GITHUB_REF_NAME}" ] || { echo "VERSION ($(cat VERSION)) != tag ($GITHUB_REF_NAME)"; exit 1; }
+          V="$(cat VERSION)"
+          grep -q "^VERSION = \"$V\"" src/bdk_steam_hour_farm.py || { echo "VERSION file ($V) != VERSION in src/bdk_steam_hour_farm.py"; exit 1; }
+          grep -q "^pkgver=$V$" packaging/PKGBUILD || { echo "VERSION file ($V) != pkgver in packaging/PKGBUILD"; exit 1; }
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "VERSION (v$V) != tag ($GITHUB_REF_NAME)"; exit 1; }
+          fi
       - name: Build .tar.gz
         run: bash packaging/build-tar.sh
       - name: Build .deb
@@ -27,10 +32,40 @@ jobs:
         run: bash packaging/build-appimage.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: packages
+          name: linux-packages
           path: dist/*
-      - name: Publicar release
-        if: startsWith(github.ref, 'refs/tags/v')
+
+  windows:
+    name: Windows .exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build tools
+        run: python -m pip install pyinstaller pillow
+      - name: Build .exe
+        run: python packaging/build_exe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: dist/*.exe
+
+  release:
+    name: Publish release
+    needs: [linux, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*

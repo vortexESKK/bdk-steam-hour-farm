@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gera assets/bdk-steam-hour-farm.png (256x256) a partir do SVG, se ainda nao existir.
+# Generates assets/bdk-steam-hour-farm.png (256x256) from the SVG if it does not exist yet.
 set -e
 cd "$(dirname "$0")/.."
 OUT=assets/bdk-steam-hour-farm.png
@@ -11,6 +11,6 @@ elif command -v convert >/dev/null; then
 elif command -v inkscape >/dev/null; then
   inkscape assets/bdk-steam-hour-farm.svg -w 256 -h 256 -o "$OUT"
 else
-  echo "Instale librsvg2-bin (rsvg-convert), imagemagick ou inkscape para gerar o icone PNG." >&2
+  echo "Install librsvg2-bin (rsvg-convert), imagemagick or inkscape to generate the PNG icon." >&2
   exit 1
 fi

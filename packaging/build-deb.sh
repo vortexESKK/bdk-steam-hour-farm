@@ -25,11 +25,11 @@ Architecture: all
 Depends: python3, python3-tk
 Recommends: steam-launcher | steam
 Installed-Size: $SIZE
-Maintainer: BDK Steam Hour Farm contributors <noreply@users.noreply.github.com>
+Maintainer: vortexESKK <noreply@users.noreply.github.com>
 Homepage: https://github.com/vortexESKK/bdk-steam-hour-farm
-Description: Farm de horas na Steam para varios jogos ao mesmo tempo
- Reimplementacao nativa para Linux do BDK Steam Hour Farm. Abre um processo
- por AppID usando a libsteam_api.so, com interface grafica em tkinter.
+Description: Steam hour farming for many games at once
+ Native Linux reimplementation of BDK Steam Hour Farm. Spawns one process
+ per AppID using libsteam_api.so, with a tkinter GUI (9 languages). Made by vortexESKK.
 CTRL
 cat > "$ROOT/DEBIAN/postinst" << 'POST'
 #!/bin/sh

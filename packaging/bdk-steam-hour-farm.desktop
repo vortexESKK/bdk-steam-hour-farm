@@ -2,7 +2,15 @@
 Type=Application
 Name=BDK Steam Hour Farm
 GenericName=Steam Hour Farm
-Comment=Farme horas na Steam com vários jogos ao mesmo tempo
+Comment=Farm Steam playtime hours for many games at once
+Comment[pt_BR]=Farme horas na Steam com vários jogos ao mesmo tempo
+Comment[es]=Acumula horas en Steam con varios juegos a la vez
+Comment[fr]=Cumulez des heures de jeu Steam avec plusieurs jeux à la fois
+Comment[de]=Sammle Steam-Spielstunden für mehrere Spiele gleichzeitig
+Comment[it]=Accumula ore di gioco su Steam con più giochi contemporaneamente
+Comment[ru]=Накручивайте часы в Steam сразу для нескольких игр
+Comment[ja]=複数のゲームで Steam のプレイ時間を同時に稼ぎます
+Comment[zh_CN]=同时为多个游戏累计 Steam 游戏时长
 Exec=bdk-steam-hour-farm
 Icon=bdk-steam-hour-farm
 Terminal=false

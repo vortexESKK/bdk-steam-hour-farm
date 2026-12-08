@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Gera o AppImage. Precisa de rede na 1a vez (baixa o appimagetool).
-# O AppImage usa o python3 + tkinter do sistema.
+# Builds the AppImage. Needs network the first time (downloads appimagetool).
+# The AppImage uses the Python 3 + tkinter of the host system.
 set -e
 cd "$(dirname "$0")/.."
 bash packaging/make-icon.sh
@@ -16,7 +16,7 @@ cat > "$AD/AppRun" << 'RUN'
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
 if ! python3 -c "import tkinter" 2>/dev/null && [ "$#" -eq 0 ]; then
-  echo "tkinter nao encontrado. Instale: pacman -S tk | apt install python3-tk | dnf install python3-tkinter" >&2
+  echo "tkinter not found. Install: pacman -S tk | apt install python3-tk | dnf install python3-tkinter" >&2
   exit 1
 fi
 exec python3 "$HERE/usr/share/bdk-steam-hour-farm/bdk_steam_hour_farm.py" "$@"
