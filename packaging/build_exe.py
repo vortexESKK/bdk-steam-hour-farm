@@ -15,8 +15,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
 APP = "bdk-steam-hour-farm"
 VERSION = open("VERSION", encoding="utf-8").read().strip()
-PNG = os.path.join("assets", APP + ".png")
-ICO = os.path.join("build", "icon.ico")
+PNG = os.path.join(ROOT, "assets", APP + ".png")
+ICO = os.path.join(ROOT, "build", "icon.ico")
 OUT_NAME = "BDK_Steam_Hour_Farm-%s-windows-x64.exe" % VERSION
 
 os.makedirs("build", exist_ok=True)
@@ -31,9 +31,9 @@ subprocess.check_call([
     "--name", "BDK_Steam_Hour_Farm",
     "--icon", ICO,
     "--add-data", PNG + os.pathsep + ".",
-    "--distpath", "dist", "--workpath", os.path.join("build", "pyinstaller"),
-    "--specpath", os.path.join("build", "pyinstaller"),
-    os.path.join("src", "bdk_steam_hour_farm.py"),
+    "--distpath", ROOT + "/dist", "--workpath", ROOT + "/build/pyinstaller",
+    "--specpath", ROOT + "/build/pyinstaller",
+    ROOT + "/src/bdk_steam_hour_farm.py",
 ])
 shutil.move(os.path.join("dist", "BDK_Steam_Hour_Farm.exe"), os.path.join("dist", OUT_NAME))
 print("=> dist/" + OUT_NAME)
