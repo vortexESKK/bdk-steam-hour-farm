@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=BDK Steam Hour Farm
+GenericName=Steam Hour Farm
+Comment=Farme horas na Steam com vários jogos ao mesmo tempo
+Exec=bdk-steam-hour-farm
+Icon=bdk-steam-hour-farm
+Terminal=false
+Categories=Game;Utility;
+Keywords=steam;hours;idle;farm;
+StartupWMClass=BDKSteamHourFarm

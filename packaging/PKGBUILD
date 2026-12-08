@@ -1,0 +1,24 @@
+# Maintainer: vortexESKK
+pkgname=bdk-steam-hour-farm
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Farm de horas na Steam para varios jogos ao mesmo tempo (GUI tkinter)"
+arch=('any')
+url="https://github.com/vortexESKK/bdk-steam-hour-farm"
+license=('MIT')
+depends=('python' 'tk')
+optdepends=('steam: necessario para o farm funcionar')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  install -Dm755 bdk_steam_hour_farm.py "$pkgdir/usr/share/$pkgname/bdk_steam_hour_farm.py"
+  install -Dm644 $pkgname.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/$pkgname.png"
+  install -Dm644 $pkgname.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/$pkgname.svg"
+  install -Dm644 $pkgname.desktop "$pkgdir/usr/share/applications/$pkgname.desktop"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -d "$pkgdir/usr/bin"
+  printf '#!/bin/sh\nexec python3 /usr/share/%s/bdk_steam_hour_farm.py "$@"\n' "$pkgname" > "$pkgdir/usr/bin/$pkgname"
+  chmod 755 "$pkgdir/usr/bin/$pkgname"
+}
