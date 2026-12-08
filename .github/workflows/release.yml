@@ -35,26 +35,9 @@ jobs:
           name: linux-packages
           path: dist/*
 
-  windows:
-    name: Windows .exe
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install build tools
-        run: python -m pip install pyinstaller pillow
-      - name: Build .exe
-        run: python packaging/build_exe.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: windows-exe
-          path: dist/*.exe
-
   release:
     name: Publish release
-    needs: [linux, windows]
+    needs: [linux]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
