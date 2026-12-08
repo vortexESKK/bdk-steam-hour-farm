@@ -24,18 +24,40 @@ Python/tkinter reimplementation, no Wine needed.
 
 ## Install
 
-Download the package from the [**Releases**](https://github.com/vortexESKK/bdk-steam-hour-farm/releases) page.
+### Arch Linux (Recommended)
 
-| Format | How |
-|---|---|
-| `.deb` (Debian / Ubuntu / Mint) | `sudo apt install ./bdk-steam-hour-farm_*_all.deb` |
-| `.AppImage` (any distro) | `chmod +x BDK_Steam_Hour_Farm-*.AppImage && ./BDK_Steam_Hour_Farm-*.AppImage` (needs `fuse2` / `libfuse2`) |
-| `.tar.gz` (any distro) | `tar xzf bdk-steam-hour-farm-*.tar.gz && cd bdk-steam-hour-farm-* && ./install.sh` |
-| Arch Linux | `packaging/PKGBUILD` (`makepkg -si`) or the `.tar.gz` |
-| Windows | download `BDK_Steam_Hour_Farm-*-windows-x64.exe` and run it |
+Install the required tools:
 
-Each release also includes `SHA256SUMS.txt`. After installing, the app shows up in your
-application menu as **BDK Steam Hour Farm**.
+```bash
+sudo pacman -S --needed base-devel git python tk
+```
+
+Clone the repository and build/install the native Arch package:
+
+```bash
+git clone https://github.com/vortexESKK/bdk-steam-hour-farm.git
+cd bdk-steam-hour-farm/packaging
+makepkg -si
+```
+
+That builds and installs BDK Steam Hour Farm as a native Arch package.
+The application, desktop entry and icon are installed to the system and
+BDK Steam Hour Farm will appear in your Applications menu.
+
+To remove it later, use your package manager:
+
+```bash
+sudo pacman -R bdk-steam-hour-farm
+```
+
+### Other Linux distributions
+
+Download the appropriate Linux package from the
+[Releases](https://github.com/vortexESKK/bdk-steam-hour-farm/releases) page.
+
+- **Debian / Ubuntu / Linux Mint:** install the `.deb` package with `sudo apt install ./PACKAGE.deb`.
+- **Other distributions:** use the AppImage release. Make it executable with `chmod +x BDK_Steam_Hour_Farm-*.AppImage` and run it.
+- **Building from source:** install Python 3 and Tkinter, then follow the build instructions below.
 
 ### Requirements
 
